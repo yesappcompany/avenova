@@ -322,19 +322,25 @@
   }
 
   /* ========================================================================
-     Hero Autoplay Video Slot Controller
-     Automatically plays assets/hero-video.mp4 when added; cleanly falls back
-     to poster + ready status bar while waiting for the video file.
+     Hero Silent Video Showcase Controller
+     Video stays permanently muted so only Morning Dew plays across the site.
      ======================================================================== */
   function initVideoShowcase() {
     const video = document.getElementById('avenova-hero-video');
-    const muteBtn = document.getElementById('video-mute-btn');
     const playBtn = document.getElementById('video-play-btn');
 
     if (!video) return;
 
-    video.muted = true;
+    const enforceSilence = () => {
+      if (!video.muted) video.muted = true;
+      if (video.volume !== 0) video.volume = 0;
+    };
+
+    enforceSilence();
+    video.addEventListener('volumechange', enforceSilence);
+
     const tryPlay = () => {
+      enforceSilence();
       video.play().catch(() => {
         /* autoplay policy fallback */
       });
@@ -346,16 +352,10 @@
       video.addEventListener('loadeddata', tryPlay, { once: true });
     }
 
-    muteBtn?.addEventListener('click', () => {
-      video.muted = !video.muted;
-      const icon = muteBtn.querySelector('.material-symbols-outlined');
-      if (icon) icon.textContent = video.muted ? 'volume_off' : 'volume_up';
-      muteBtn.setAttribute('aria-label', video.muted ? 'Sesi aç' : 'Sesi kapat');
-    });
-
     playBtn?.addEventListener('click', () => {
       const icon = playBtn.querySelector('.material-symbols-outlined');
       if (video.paused) {
+        enforceSilence();
         video.play().catch(() => {});
         if (icon) icon.textContent = 'pause';
         playBtn.setAttribute('aria-label', 'Videoyu duraklat');
@@ -364,6 +364,120 @@
         if (icon) icon.textContent = 'play_arrow';
         playBtn.setAttribute('aria-label', 'Videoyu oynat');
       }
+    });
+  }
+
+  /* ========================================================================
+     Background Music Controller (assets/morning-dew.mp3)
+     Attempts immediate autoplay on entry; if browser policy blocks sound
+     before first gesture, starts automatically on the very first tap/click.
+     ======================================================================== */
+  function initBackgroundMusic() {
+    const audio = document.getElementById('avenova-bg-music');
+    const promptPill = document.getElementById('music-prompt-pill');
+    const toggleBtns = document.querySelectorAll('[data-music-toggle]');
+    if (!audio) return;
+
+    audio.volume = 0.55;
+    let userPaused = false;
+    let gestureBound = false;
+
+    function syncMusicUI(isPlaying) {
+      toggleBtns.forEach((btn) => {
+        btn.classList.toggle('is-playing', isPlaying);
+        const icon = btn.querySelector('.material-symbols-outlined');
+        if (icon) icon.textContent = isPlaying ? 'music_note' : 'music_off';
+        btn.setAttribute('aria-label', isPlaying ? 'Müziği durdur' : 'Müziği başlat');
+      });
+      if (isPlaying) {
+        promptPill?.classList.add('is-hidden');
+      }
+    }
+
+    function unbindGestureUnlock() {
+      if (!gestureBound) return;
+      gestureBound = false;
+      ['pointerdown', 'touchstart', 'click', 'keydown'].forEach((evt) => {
+        window.removeEventListener(evt, unlockOnFirstGesture, true);
+      });
+    }
+
+    function unlockOnFirstGesture(e) {
+      if (userPaused) {
+        unbindGestureUnlock();
+        return;
+      }
+      // If user clicked the music toggle button itself, let its handler decide
+      if (e.target && e.target.closest && e.target.closest('[data-music-toggle]')) {
+        unbindGestureUnlock();
+        return;
+      }
+      audio
+        .play()
+        .then(() => {
+          syncMusicUI(true);
+          unbindGestureUnlock();
+        })
+        .catch(() => {
+          /* wait for next tap */
+        });
+    }
+
+    function bindGestureUnlock() {
+      if (gestureBound) return;
+      gestureBound = true;
+      ['pointerdown', 'touchstart', 'click', 'keydown'].forEach((evt) => {
+        window.addEventListener(evt, unlockOnFirstGesture, { capture: true, passive: true });
+      });
+    }
+
+    // Attempt immediate autoplay on page entry
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise
+        .then(() => {
+          syncMusicUI(true);
+        })
+        .catch(() => {
+          syncMusicUI(false);
+          promptPill?.classList.remove('is-hidden');
+          bindGestureUnlock();
+        });
+    }
+
+    audio.addEventListener('play', () => syncMusicUI(true));
+    audio.addEventListener('pause', () => syncMusicUI(false));
+
+    promptPill?.addEventListener('click', () => {
+      userPaused = false;
+      audio
+        .play()
+        .then(() => {
+          syncMusicUI(true);
+          unbindGestureUnlock();
+        })
+        .catch(() => {});
+    });
+
+    toggleBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (audio.paused) {
+          userPaused = false;
+          audio
+            .play()
+            .then(() => {
+              syncMusicUI(true);
+              unbindGestureUnlock();
+            })
+            .catch(() => {});
+        } else {
+          userPaused = true;
+          unbindGestureUnlock();
+          audio.pause();
+          promptPill?.classList.add('is-hidden');
+          syncMusicUI(false);
+        }
+      });
     });
   }
 
@@ -470,4 +584,5 @@
   renderCart(false);
   syncFavButtons();
   initVideoShowcase();
+  initBackgroundMusic();
 })();

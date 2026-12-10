@@ -22,19 +22,28 @@
 </head>
 <body>
 
-  <!-- Mobile Top Sticky Yellow Header (< 1024px) -->
-  <header class="mobile-header">
-    <button type="button" class="icon-btn" data-open-menu aria-label="Menüyü aç">
-      <span class="material-symbols-outlined" style="font-size: 24px;" aria-hidden="true">menu</span>
-    </button>
+  <!-- Mobile Top Floating Yellow Starface Header (< 1024px) -->
+  <div class="mobile-header-wrap">
+    <header class="mobile-header">
+      <div class="mobile-header-left">
+        <button type="button" class="icon-btn" data-open-menu aria-label="Menüyü aç">
+          <span class="material-symbols-outlined" style="font-size: 22px;" aria-hidden="true">menu</span>
+        </button>
+        <button type="button" class="icon-btn" data-music-toggle aria-label="Müziği aç veya kapat">
+          <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">music_note</span>
+        </button>
+      </div>
 
-    <a href="#top" class="mobile-header-brand">AVENOVA</a>
+      <a href="#top" class="mobile-header-brand">AVENOVA</a>
 
-    <button type="button" class="icon-btn" data-open-cart aria-label="Sepeti aç">
-      <span class="material-symbols-outlined" style="font-size: 22px;" aria-hidden="true">shopping_bag</span>
-      <span class="cart-badge is-empty" data-cart-badge>0</span>
-    </button>
-  </header>
+      <div class="mobile-header-right">
+        <button type="button" class="icon-btn" data-open-cart aria-label="Sepeti aç">
+          <span class="material-symbols-outlined" style="font-size: 21px;" aria-hidden="true">shopping_bag</span>
+          <span class="cart-badge is-empty" data-cart-badge>0</span>
+        </button>
+      </div>
+    </header>
+  </div>
 
   <!-- Top Announcement Bar -->
   <div id="top" class="announcement-bar">
@@ -43,18 +52,7 @@
     </p>
   </div>
 
-  <!-- Mobile Horizontal Scrollable Pills (< 1024px) -->
-  <nav class="mobile-pills" aria-label="Hızlı erişim">
-    <a href="#temizleyici" class="mobile-pill bg-brand-cyan">makeup remover gel</a>
-    <a href="#video-vitrin" class="mobile-pill bg-primary">video</a>
-    <a href="#sprey" class="mobile-pill bg-brand-magenta">sprey 30 mL</a>
-    <a href="#jel-mini" class="mobile-pill bg-brand-coral">jel mini</a>
-    <a href="#mendil" class="mobile-pill bg-brand-pink">cep mendil</a>
-    <a href="#icerikler" class="mobile-pill bg-brand-ice">4 botanik öz</a>
-    <a href="#nasil-kullanilir" class="mobile-pill bg-brand-green">nasıl kullanılır</a>
-  </nav>
-
-  <!-- Main Shell: Left Yellow Vertical Rail (Desktop) + Pop-Bento Grid -->
+  <!-- Main Shell: Left Yellow Vertical Rail (Desktop) + Starface Pop-Bento Grid -->
   <div class="app-shell">
 
     <!-- Persistent Left Yellow Sidebar (Desktop >= 1024px) -->
@@ -75,8 +73,11 @@
       </div>
 
       <div class="sidebar-bottom">
+        <button type="button" class="icon-btn" data-music-toggle aria-label="Müziği aç veya kapat">
+          <span class="material-symbols-outlined" style="font-size: 22px;" aria-hidden="true">music_note</span>
+        </button>
         <a href="#hikayemiz" class="icon-btn" aria-label="Hikayemiz">
-          <span class="material-symbols-outlined" style="font-size: 32px;" aria-hidden="true">sentiment_satisfied</span>
+          <span class="material-symbols-outlined" style="font-size: 30px;" aria-hidden="true">sentiment_satisfied</span>
         </a>
       </div>
     </aside>
@@ -84,21 +85,21 @@
     <!-- Right Content Area -->
     <div class="content-area">
 
-      <!-- 3-Column Desktop Pop-Bento Grid / 1-Column Mobile Stack -->
+      <!-- 3-Column Desktop Pop-Bento Grid / 2-Column Mobile Starface Bento Grid -->
       <main class="bento-grid">
 
         <!-- ================= COLUMN 1 ================= -->
         <div class="bento-col">
 
-          <!-- Desktop Section Navigation Card (Brand Green) -->
-          <nav aria-label="Ürün bölümleri" class="bento-card bg-brand-green desktop-only-card">
+          <!-- Section Navigation Card (Brand Green — Starface Signature on PC & Mobile) -->
+          <nav aria-label="Ürün bölümleri" class="bento-card bg-brand-green nav-card order-m-2 mobile-span-2">
             <a href="#temizleyici" class="nav-card-link">
               <img src="assets/gel-hero.jpg" alt="" class="nav-card-thumb" />
               <span class="t-headline-sm lowercase">makeup remover gel</span>
             </a>
             <a href="#sprey" class="nav-card-link">
               <img src="assets/product-spray.jpg" alt="" class="nav-card-thumb" />
-              <span class="t-headline-sm lowercase">remover spray 30 mL</span>
+              <span class="t-headline-sm lowercase">remover spray</span>
             </a>
             <a href="#jel-mini" class="nav-card-link">
               <img src="assets/product-gel-30ml.jpg" alt="" class="nav-card-thumb" />
@@ -106,16 +107,20 @@
             </a>
             <a href="#mendil" class="nav-card-link">
               <img src="assets/product-wipes.jpg" alt="" class="nav-card-thumb" />
-              <span class="t-headline-sm lowercase">pocket wipes 10'lu</span>
+              <span class="t-headline-sm lowercase">pocket wipes</span>
             </a>
             <a href="#video-vitrin" class="nav-card-link">
               <img src="assets/collection-lineup.jpg" alt="" class="nav-card-thumb" />
               <span class="t-headline-sm lowercase">tanıtım videosu</span>
             </a>
+            <a href="#ekibimiz" class="nav-card-link">
+              <span class="team-avatar nav-card-thumb" aria-hidden="true">14</span>
+              <span class="t-headline-sm lowercase">ekibimiz</span>
+            </a>
           </nav>
 
           <!-- Product 4: Makeup Remover Wipes (Brand Pink) -->
-          <article id="mendil" class="bento-card bg-brand-pink order-m-5">
+          <article id="mendil" class="bento-card bg-brand-pink order-m-6">
             <div class="product-media" data-quick-view="wipes-10">
               <img src="assets/product-wipes.jpg" alt="Avenova Makeup Remover Wipes Pocket Size 10'lu" />
               <span class="badge-pill product-badge">cep boy</span>
@@ -147,7 +152,7 @@
           </article>
 
           <!-- Editorial Story Card (Primary Yellow) -->
-          <article id="hikayemiz" class="bento-card bg-primary order-m-8">
+          <article id="hikayemiz" class="bento-card bg-primary order-m-9 mobile-span-2">
             <div class="story-media">
               <img src="assets/collection-lineup.jpg" alt="Avenova Makyaj Temizleme Koleksiyonu" />
             </div>
@@ -165,7 +170,7 @@
         <div class="bento-col">
 
           <!-- HERO PRODUCT 1: Avenova Makeup Remover Gel 150 mL (Brand Cyan) -->
-          <article id="temizleyici" class="bento-card bg-brand-cyan order-m-1">
+          <article id="temizleyici" class="bento-card bg-brand-cyan order-m-3">
             <div class="product-media" data-quick-view="gel-full">
               <img src="assets/gel-hero.jpg" alt="Avenova Makeup Remover Gel 150 mL" />
               <span class="badge-pill product-badge">yeni!</span>
@@ -197,7 +202,7 @@
           </article>
 
           <!-- Product 3: Makeup Remover Gel Mini 30 mL (Brand Coral) -->
-          <article id="jel-mini" class="bento-card bg-brand-coral order-m-4">
+          <article id="jel-mini" class="bento-card bg-brand-coral order-m-5">
             <div class="product-media" data-quick-view="gel-30ml">
               <img src="assets/product-gel-30ml.jpg" alt="Avenova Makeup Remover Gel 30 mL Tüp" />
               <span class="badge-pill product-badge">mini boy</span>
@@ -229,7 +234,7 @@
           </article>
 
           <!-- Active Botanical Ingredients Card (Brand Green) -->
-          <section id="icerikler" class="bento-card bg-brand-green order-m-6">
+          <section id="icerikler" class="bento-card bg-brand-green order-m-7">
             <div class="card-header-bordered">
               <span class="t-label-sm" style="display:block; margin-bottom:4px;">aktif içerikler</span>
               <h2 class="t-headline-md lowercase">cildin sevdiği 4 öz</h2>
@@ -259,8 +264,8 @@
         <!-- ================= COLUMN 3 ================= -->
         <div class="bento-col">
 
-          <!-- Autoplay Looping Hero Video Showcase Card (Ready Slot) -->
-          <article id="video-vitrin" class="bento-card-dark order-m-2">
+          <!-- Autoplay Looping Hero Video Showcase Card (Silent — Background Music Plays Separately) -->
+          <article id="video-vitrin" class="bento-card-dark order-m-1 mobile-span-2">
             <div class="video-card">
               <video
                 id="avenova-hero-video"
@@ -275,14 +280,11 @@
                 <source src="assets/hero-video.webm" type="video/webm" />
               </video>
 
-              <!-- Playback Controls -->
+              <!-- Silent Video Play/Pause Control -->
               <div class="video-top-overlay">
                 <div id="video-ctrl-group" class="video-ctrl-group">
                   <button type="button" id="video-play-btn" class="video-ctrl-btn" aria-label="Videoyu duraklat">
                     <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">pause</span>
-                  </button>
-                  <button type="button" id="video-mute-btn" class="video-ctrl-btn" aria-label="Sesi aç">
-                    <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">volume_off</span>
                   </button>
                 </div>
               </div>
@@ -290,7 +292,7 @@
           </article>
 
           <!-- Product 2: Makeup Remover Spray 30 mL (Brand Magenta) -->
-          <article id="sprey" class="bento-card bg-brand-magenta order-m-3">
+          <article id="sprey" class="bento-card bg-brand-magenta order-m-4">
             <div class="product-media" data-quick-view="spray-30ml">
               <img src="assets/product-spray.jpg" alt="Avenova Makeup Remover Spray 30 mL" />
               <span class="badge-pill product-badge">seyahat boy</span>
@@ -322,7 +324,7 @@
           </article>
 
           <!-- 3-Step Routine Card (Brand Ice) -->
-          <section id="nasil-kullanilir" class="bento-card bg-brand-ice order-m-7">
+          <section id="nasil-kullanilir" class="bento-card bg-brand-ice order-m-8">
             <div class="card-header-bordered">
               <span class="badge-pill" style="margin-bottom:8px;">nasıl kullanılır?</span>
               <h2 class="t-headline-md lowercase">30 saniyede tertemiz</h2>
@@ -346,6 +348,193 @@
         </div>
 
       </main>
+
+      <!-- Team Section (Colorful Pop-Bento Mosaic — 14 Team Members) -->
+      <section id="ekibimiz" class="team-section" aria-label="Avenova Ekibi">
+        <div class="team-grid">
+
+          <!-- Intro Card -->
+          <div class="team-intro-card">
+            <span class="team-intro-badge">avenova ekibi • 14 kişi</span>
+            <div>
+              <h2 class="t-headline-lg lowercase" style="margin-bottom:8px;">ekibimizle tanış :)</h2>
+              <p class="t-body-md text-muted">
+                formülasyondan ambalaj tasarımına, stratejiden pazarlamaya avenova'yı hayata geçiren ekip.
+              </p>
+            </div>
+          </div>
+
+          <!-- 1. Niki Taheri -->
+          <article class="team-card bg-primary">
+            <div class="team-card-top">
+              <span class="team-avatar" aria-hidden="true">NT</span>
+              <span class="material-symbols-outlined team-role-icon" aria-hidden="true">stars</span>
+            </div>
+            <h3 class="team-card-name">Niki Taheri</h3>
+            <div class="team-roles">
+              <span class="team-role-pill">Student Representative &amp; Project Coordinator</span>
+            </div>
+          </article>
+
+          <!-- 2. SeyedHooman Mirmotallebi -->
+          <article class="team-card bg-brand-coral">
+            <div class="team-card-top">
+              <span class="team-avatar" aria-hidden="true">SM</span>
+              <span class="material-symbols-outlined team-role-icon" aria-hidden="true">trending_up</span>
+            </div>
+            <h3 class="team-card-name">SeyedHooman Mirmotallebi</h3>
+            <div class="team-roles">
+              <span class="team-role-pill">Strategy, Timeline &amp; SWOT Analysis</span>
+              <span class="team-role-pill">Packaging Design</span>
+            </div>
+          </article>
+
+          <!-- 3. Ayşegül Özkırış -->
+          <article class="team-card bg-brand-cyan">
+            <div class="team-card-top">
+              <span class="team-avatar" aria-hidden="true">AÖ</span>
+              <span class="material-symbols-outlined team-role-icon" aria-hidden="true">trending_up</span>
+            </div>
+            <h3 class="team-card-name">Ayşegül Özkırış</h3>
+            <div class="team-roles">
+              <span class="team-role-pill">Strategy, Timeline &amp; SWOT Analysis</span>
+            </div>
+          </article>
+
+          <!-- 4. Ghazal Shirali Zadeh -->
+          <article class="team-card bg-brand-pink">
+            <div class="team-card-top">
+              <span class="team-avatar" aria-hidden="true">GS</span>
+              <span class="material-symbols-outlined team-role-icon" aria-hidden="true">palette</span>
+            </div>
+            <h3 class="team-card-name">Ghazal Shirali Zadeh</h3>
+            <div class="team-roles">
+              <span class="team-role-pill">Packaging Design</span>
+            </div>
+          </article>
+
+          <!-- 5. Zeynep Kaya -->
+          <article class="team-card bg-brand-green">
+            <div class="team-card-top">
+              <span class="team-avatar" aria-hidden="true">ZK</span>
+              <span class="material-symbols-outlined team-role-icon" aria-hidden="true">palette</span>
+            </div>
+            <h3 class="team-card-name">Zeynep Kaya</h3>
+            <div class="team-roles">
+              <span class="team-role-pill">Packaging Design</span>
+            </div>
+          </article>
+
+          <!-- 6. Zeynep Ece Şenkal -->
+          <article class="team-card bg-brand-green">
+            <div class="team-card-top">
+              <span class="team-avatar" aria-hidden="true">ZŞ</span>
+              <span class="material-symbols-outlined team-role-icon" aria-hidden="true">science</span>
+            </div>
+            <h3 class="team-card-name">Zeynep Ece Şenkal</h3>
+            <div class="team-roles">
+              <span class="team-role-pill">Lab &amp; Formulation</span>
+            </div>
+          </article>
+
+          <!-- 7. Berre Gül Öter -->
+          <article class="team-card bg-brand-ice">
+            <div class="team-card-top">
+              <span class="team-avatar" aria-hidden="true">BÖ</span>
+              <span class="material-symbols-outlined team-role-icon" aria-hidden="true">science</span>
+            </div>
+            <h3 class="team-card-name">Berre Gül Öter</h3>
+            <div class="team-roles">
+              <span class="team-role-pill">Lab &amp; Formulation</span>
+            </div>
+          </article>
+
+          <!-- 8. Mobina Rahmativand -->
+          <article class="team-card bg-primary">
+            <div class="team-card-top">
+              <span class="team-avatar" aria-hidden="true">MR</span>
+              <span class="material-symbols-outlined team-role-icon" aria-hidden="true">science</span>
+            </div>
+            <h3 class="team-card-name">Mobina Rahmativand</h3>
+            <div class="team-roles">
+              <span class="team-role-pill">Lab &amp; Formulation</span>
+            </div>
+          </article>
+
+          <!-- 9. Ece Gamsızoğlu -->
+          <article class="team-card bg-brand-magenta">
+            <div class="team-card-top">
+              <span class="team-avatar" aria-hidden="true">EG</span>
+              <span class="material-symbols-outlined team-role-icon" aria-hidden="true">science</span>
+            </div>
+            <h3 class="team-card-name">Ece Gamsızoğlu</h3>
+            <div class="team-roles">
+              <span class="team-role-pill">Lab &amp; Formulation</span>
+            </div>
+          </article>
+
+          <!-- 10. Mira Güzel -->
+          <article class="team-card bg-brand-coral">
+            <div class="team-card-top">
+              <span class="team-avatar" aria-hidden="true">MG</span>
+              <span class="material-symbols-outlined team-role-icon" aria-hidden="true">campaign</span>
+            </div>
+            <h3 class="team-card-name">Mira Güzel</h3>
+            <div class="team-roles">
+              <span class="team-role-pill">Social Media &amp; Marketing</span>
+            </div>
+          </article>
+
+          <!-- 11. Keyvan Sahneh -->
+          <article class="team-card bg-brand-cyan">
+            <div class="team-card-top">
+              <span class="team-avatar" aria-hidden="true">KS</span>
+              <span class="material-symbols-outlined team-role-icon" aria-hidden="true">campaign</span>
+            </div>
+            <h3 class="team-card-name">Keyvan Sahneh</h3>
+            <div class="team-roles">
+              <span class="team-role-pill">Social Media &amp; Marketing</span>
+            </div>
+          </article>
+
+          <!-- 12. Berra Naz Kurt -->
+          <article class="team-card bg-brand-pink">
+            <div class="team-card-top">
+              <span class="team-avatar" aria-hidden="true">BK</span>
+              <span class="material-symbols-outlined team-role-icon" aria-hidden="true">campaign</span>
+            </div>
+            <h3 class="team-card-name">Berra Naz Kurt</h3>
+            <div class="team-roles">
+              <span class="team-role-pill">Social Media &amp; Marketing</span>
+            </div>
+          </article>
+
+          <!-- 13. Atakan Özpeynirci -->
+          <article class="team-card bg-brand-green">
+            <div class="team-card-top">
+              <span class="team-avatar" aria-hidden="true">AÖ</span>
+              <span class="material-symbols-outlined team-role-icon" aria-hidden="true">gavel</span>
+            </div>
+            <h3 class="team-card-name">Atakan Özpeynirci</h3>
+            <div class="team-roles">
+              <span class="team-role-pill">Regulatory &amp; Legal</span>
+            </div>
+          </article>
+
+          <!-- 14. Kubilay Tanyürek -->
+          <article class="team-card bg-brand-ice">
+            <div class="team-card-top">
+              <span class="team-avatar" aria-hidden="true">KT</span>
+              <span class="material-symbols-outlined team-role-icon" aria-hidden="true">gavel</span>
+            </div>
+            <h3 class="team-card-name">Kubilay Tanyürek</h3>
+            <div class="team-roles">
+              <span class="team-role-pill">Regulatory &amp; Legal</span>
+            </div>
+          </article>
+
+        </div>
+      </section>
 
       <!-- Minimal Visual Footer -->
       <footer class="site-footer">
@@ -392,6 +581,7 @@
                 <li><a href="#video-vitrin">@avenova.official</a></li>
                 <li><a href="#video-vitrin">instagram</a></li>
                 <li><a href="#hikayemiz">hikayemiz</a></li>
+                <li><a href="#ekibimiz">ekibimiz</a></li>
                 <li><a href="#nasil-kullanilir">nasıl kullanılır</a></li>
               </ul>
             </div>
@@ -441,6 +631,10 @@
       </a>
       <a href="#icerikler" class="menu-link">
         <span>4 botanik öz</span>
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+      </a>
+      <a href="#ekibimiz" class="menu-link">
+        <span>ekibimiz</span>
         <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
       </a>
     </nav>
@@ -513,6 +707,15 @@
       </div>
     </div>
   </div>
+
+  <!-- Site Background Music (Morning Dew) -->
+  <audio id="avenova-bg-music" src="assets/morning-dew.mp3" autoplay loop preload="auto"></audio>
+
+  <!-- Subtle Floating Music Unlock Pill (auto-hides once music starts) -->
+  <button type="button" id="music-prompt-pill" class="music-prompt-pill is-hidden" aria-label="Müziği başlat">
+    <span class="material-symbols-outlined" style="font-size:15px;" aria-hidden="true">music_note</span>
+    <span>müziği başlat</span>
+  </button>
 
   <!-- Toast Feedback -->
   <div id="toast" class="toast" role="status" aria-live="polite">

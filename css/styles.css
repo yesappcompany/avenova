@@ -838,9 +838,9 @@ video {
 }
 
 /* ==========================================================================
-   Individual Rounded Square Pop-Bento Team Cards (#ekibimiz)
-   Each member sits in their own rounded square dark bento card with a
-   harmonious Avenova accent border, colored initials chip & colored name.
+   Department Pop-Bento Team Cards (#ekibimiz)
+   Matches the exact solid color-block + black pill + 1px black divider
+   theme of "cildin sevdiği 4 öz" and "30 saniyede tertemiz".
    ========================================================================== */
 .team-avatar {
   display: inline-flex;
@@ -865,118 +865,52 @@ video {
   gap: var(--gutter-md);
 }
 
-.team-square-grid {
+.team-dept-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1fr;
+  gap: 8px;
+  align-items: start;
+}
+
+.team-dept-col {
+  display: flex;
+  flex-direction: column;
   gap: 8px;
 }
 
-.team-intro-tile {
-  grid-column: 1 / -1;
-  background-color: var(--primary);
-  color: var(--on-primary);
-  border: 1px solid var(--outline);
-  border-radius: var(--radius-lg);
-  padding: 18px;
+.team-member-item {
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  align-items: center;
   gap: var(--gutter-md);
+  padding: var(--gutter-md) var(--gutter-lg);
+  border-bottom: 1px solid var(--outline);
 }
 
-.team-intro-pill {
-  align-self: flex-start;
-  background-color: var(--surface);
-  color: var(--on-surface);
-  border-radius: var(--radius-full);
-  padding: 4px 12px;
+.team-member-item:last-child {
+  border-bottom: none;
+}
+
+.team-member-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.team-member-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 21px;
+  letter-spacing: -0.2px;
+}
+
+.team-member-sub {
   font-family: var(--font-body);
   font-size: 11px;
-  font-weight: 700;
-  line-height: 14px;
+  line-height: 15px;
+  opacity: 0.82;
 }
-
-.team-tile {
-  background-color: var(--surface-container-dark);
-  color: var(--on-surface-container-dark);
-  border-radius: var(--radius-lg);
-  border: 1.5px solid var(--tile-accent, var(--outline-subtle));
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 158px;
-  transition: transform var(--duration-state) var(--ease-state),
-              background-color var(--duration-state) var(--ease-state);
-}
-
-.team-tile:hover {
-  transform: translateY(-2px);
-  background-color: #181818;
-}
-
-.team-tile-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.team-tile-chip {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius-default);
-  background-color: var(--tile-accent, var(--primary));
-  color: #000000;
-  border: 1px solid var(--outline);
-  font-family: var(--font-body);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.3px;
-  flex-shrink: 0;
-}
-
-.team-tile-icon {
-  font-size: 19px;
-  color: var(--tile-accent, var(--primary));
-  opacity: 0.9;
-}
-
-.team-tile-body {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.team-tile-name {
-  font-family: var(--font-display);
-  font-size: 16px;
-  font-weight: 800;
-  line-height: 20px;
-  letter-spacing: -0.25px;
-  color: var(--tile-accent, #FFFFFF);
-  word-break: break-word;
-}
-
-.team-tile-role {
-  font-family: var(--font-body);
-  font-size: 10.5px;
-  line-height: 14px;
-  color: var(--on-surface-muted);
-}
-
-/* Harmonious Avenova Palette Accent Variables per Department */
-.accent-yellow  { --tile-accent: #FDFF00; }
-.accent-coral   { --tile-accent: #FF5A52; }
-.accent-cyan    { --tile-accent: #29C5FF; }
-.accent-pink    { --tile-accent: #FF73E6; }
-.accent-green   { --tile-accent: #36D63E; }
-.accent-magenta { --tile-accent: #FF4CE0; }
-.accent-ice     { --tile-accent: #C4F1FF; }
 
 /* ==========================================================================
    Footer
@@ -1651,9 +1585,19 @@ video {
     padding: 14px;
   }
 
-  .team-intro-tile .t-headline-lg {
-    font-size: 24px;
-    line-height: 28px;
+  .team-member-item {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  .team-member-title {
+    font-size: 15px;
+    line-height: 19px;
+  }
+
+  .team-member-sub {
+    font-size: 10px;
+    line-height: 14px;
   }
 }
 
@@ -1788,42 +1732,14 @@ video {
     aspect-ratio: 16 / 10;
   }
 
-  /* Square Rounded Team Cards: 3x5 on 1024px, 5x3 full-width on 1280px+ */
-  .team-square-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* Department Team Cards aligned 4-column across full PC screen */
+  .team-dept-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--gutter-md);
   }
 
-  .team-intro-tile {
-    grid-column: auto;
-    padding: 20px;
-    min-height: 196px;
-  }
-
-  .team-intro-tile .t-headline-lg {
-    font-size: 28px;
-    line-height: 32px;
-  }
-
-  .team-tile {
-    padding: 20px;
-    min-height: 196px;
-  }
-
-  .team-tile-chip {
-    width: 38px;
-    height: 38px;
-    font-size: 13px;
-  }
-
-  .team-tile-name {
-    font-size: 19px;
-    line-height: 23px;
-  }
-
-  .team-tile-role {
-    font-size: 11.5px;
-    line-height: 16px;
+  .team-dept-col {
+    gap: var(--gutter-md);
   }
 
   .site-footer {
@@ -1864,32 +1780,19 @@ video {
   }
 }
 
-/* Wide Desktop (>= 1280px): 5x3 Exact Square Team Grid across full screen */
-@media (min-width: 1280px) {
-  .team-square-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-
-  .team-intro-tile,
-  .team-tile {
-    aspect-ratio: 1 / 0.88;
-    min-height: 185px;
-  }
-}
-
 /* Tablet intermediate adjustment (640px - 1023px) */
 @media (min-width: 640px) and (max-width: 1023px) {
   .app-shell {
     max-width: 760px;
   }
 
-  .team-square-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .team-dept-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--gutter-md);
   }
 
-  .team-intro-tile {
-    grid-column: auto;
+  .team-dept-col {
+    gap: var(--gutter-md);
   }
 
   .modal-card {

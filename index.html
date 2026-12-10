@@ -39,7 +39,7 @@
   <!-- Top Announcement Bar -->
   <div id="top" class="announcement-bar">
     <p class="t-body-sm">
-      yeni! avenova makyaj temizleme serisi ile tek adımda saf arınma • 500 ₺ üzeri ücretsiz kargo
+      yeni! avenova makyaj temizleme serisi ile tek adımda saf arınma
     </p>
   </div>
 
@@ -130,7 +130,6 @@
                       makeup remover wipes
                     </h2>
                   </div>
-                  <span class="price-tag">149 ₺</span>
                 </div>
                 <p class="t-body-md">
                   yulaf ve yeşil çay özleriyle ıslatılmış, cildi kurutmayan cep boy makyaj temizleme mendili.
@@ -181,7 +180,6 @@
                       avenova makeup remover gel
                     </h1>
                   </div>
-                  <span class="price-tag">449 ₺</span>
                 </div>
                 <p class="t-body-md">
                   yulaf, centella, yeşil çay ve kestane kabuğu özlü durulanan nazik makyaj temizleme jeli.
@@ -214,7 +212,6 @@
                       makeup remover gel mini
                     </h2>
                   </div>
-                  <span class="price-tag">249 ₺</span>
                 </div>
                 <p class="t-body-md">
                   seyahat ve spor çantan için 30 mL tüp formunda durulanan yulaf &amp; centella temizleme jeli.
@@ -278,13 +275,8 @@
                 <source src="assets/hero-video.webm" type="video/webm" />
               </video>
 
-              <!-- Top Pill Badge & Playback Controls -->
+              <!-- Playback Controls -->
               <div class="video-top-overlay">
-                <span class="badge-pill">
-                  <span class="material-symbols-outlined" style="font-size: 14px;" aria-hidden="true">play_circle</span>
-                  <span id="video-badge-label">otomatik video</span>
-                </span>
-
                 <div id="video-ctrl-group" class="video-ctrl-group">
                   <button type="button" id="video-play-btn" class="video-ctrl-btn" aria-label="Videoyu duraklat">
                     <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">pause</span>
@@ -313,7 +305,6 @@
                       makeup remover spray
                     </h2>
                   </div>
-                  <span class="price-tag">279 ₺</span>
                 </div>
                 <p class="t-body-md">
                   hafif sprey formuyla göz ve ten makyajını saniyeler içinde çözen botanik temizleyici.
@@ -470,33 +461,18 @@
       </button>
     </div>
 
-    <div class="shipping-banner">
-      <p id="shipping-text" class="t-body-sm">500 ₺ üzeri siparişlerde ücretsiz kargo</p>
-      <div class="shipping-bar-track">
-        <div id="shipping-fill" class="shipping-bar-fill"></div>
-      </div>
-    </div>
-
     <div id="cart-items-container" class="cart-items"></div>
 
     <div id="cart-footer" class="cart-footer" style="display: none;">
       <div class="cart-summary-rows">
-        <div class="cart-summary-row t-body-md text-muted">
-          <span>ara toplam</span>
-          <span id="cart-subtotal" class="tabular-nums">0 ₺</span>
-        </div>
-        <div class="cart-summary-row t-body-md text-muted">
-          <span>kargo</span>
-          <span id="cart-shipping-fee" class="tabular-nums">ücretsiz</span>
-        </div>
-        <div class="cart-summary-row cart-total-row t-headline-sm lowercase">
-          <span>toplam</span>
-          <span id="cart-total" class="tabular-nums">0 ₺</span>
+        <div class="cart-summary-row t-headline-sm lowercase">
+          <span>toplam ürün</span>
+          <span id="cart-total-qty" class="tabular-nums">0 adet</span>
         </div>
       </div>
       <div class="cart-footer-actions">
         <button type="button" id="cart-checkout-btn" class="btn-yellow">
-          <span>sipariş adımı yakında</span>
+          <span>sepeti onayla</span>
         </button>
         <button type="button" id="cart-clear-btn" class="btn-ghost-danger">
           sepeti temizle
@@ -521,7 +497,6 @@
             <span id="modal-subtitle" class="t-label-sm product-subtitle"></span>
             <h2 id="modal-title" class="t-headline-md lowercase"></h2>
           </div>
-          <span id="modal-price" class="price-tag"></span>
         </div>
         <p id="modal-desc" class="t-body-md"></p>
         <div>

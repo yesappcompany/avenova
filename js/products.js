@@ -1,6 +1,6 @@
 /**
  * Avenova Ürün Kataloğu
- * Fiyat, görsel ve metinleri buradan kolayca güncelleyebilirsin.
+ * Görsel ve metinleri buradan kolayca güncelleyebilirsin.
  */
 window.AVENOVA_PRODUCTS = [
   {
@@ -10,7 +10,6 @@ window.AVENOVA_PRODUCTS = [
     subtitle: 'saf arınma • sıfır ekstra adım',
     size: '150 mL',
     badge: 'yeni!',
-    price: 449,
     theme: 'bg-brand-cyan',
     image: 'assets/gel-hero.jpg',
     description:
@@ -26,7 +25,6 @@ window.AVENOVA_PRODUCTS = [
     subtitle: 'pratik sprey • durulanan formül',
     size: '30 mL',
     badge: 'seyahat boy',
-    price: 279,
     theme: 'bg-brand-magenta',
     image: 'assets/product-spray.jpg',
     description:
@@ -42,7 +40,6 @@ window.AVENOVA_PRODUCTS = [
     subtitle: 'çanta boyu • aynı saf formül',
     size: '30 mL',
     badge: 'mini boy',
-    price: 249,
     theme: 'bg-brand-coral',
     image: 'assets/product-gel-30ml.jpg',
     description:
@@ -58,7 +55,6 @@ window.AVENOVA_PRODUCTS = [
     subtitle: 'pocket size • 10 adet mendil',
     size: '10 mendil',
     badge: 'cep boy',
-    price: 149,
     theme: 'bg-brand-pink',
     image: 'assets/product-wipes.jpg',
     description:

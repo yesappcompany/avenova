@@ -654,7 +654,7 @@ video {
   right: var(--gutter-md);
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: var(--gutter-sm);
   z-index: 3;
 }

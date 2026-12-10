@@ -12,7 +12,6 @@
 
   const CART_KEY = 'avenova_cart_v1';
   const FAV_KEY = 'avenova_favs_v1';
-  const FREE_SHIPPING_THRESHOLD = 500;
 
   const products = window.AVENOVA_PRODUCTS || [];
   const productMap = new Map(products.map((p) => [p.id, p]));
@@ -47,22 +46,11 @@
     }
   }
 
-  function formatTRY(amount) {
-    return `${amount.toLocaleString('tr-TR')} ₺`;
-  }
-
   /* ========================================================================
      Cart State Operations
      ======================================================================== */
   function getCartCount() {
     return cart.reduce((sum, item) => sum + item.qty, 0);
-  }
-
-  function getCartSubtotal() {
-    return cart.reduce((sum, item) => {
-      const p = productMap.get(item.id);
-      return p ? sum + p.price * item.qty : sum;
-    }, 0);
   }
 
   function addToCart(productId, qty = 1, triggerBtn = null) {
@@ -125,7 +113,6 @@
      ======================================================================== */
   function renderCart(animateBadge) {
     const count = getCartCount();
-    const subtotal = getCartSubtotal();
 
     document.querySelectorAll('[data-cart-badge]').forEach((badge) => {
       badge.textContent = String(count);
@@ -141,22 +128,6 @@
     const drawerCount = document.getElementById('cart-drawer-count');
     if (drawerCount) {
       drawerCount.textContent = `sepetim (${count})`;
-    }
-
-    // Free shipping progress bar
-    const shippingText = document.getElementById('shipping-text');
-    const shippingFill = document.getElementById('shipping-fill');
-    if (shippingText && shippingFill) {
-      const progress = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
-      shippingFill.style.width = `${progress}%`;
-      if (subtotal === 0) {
-        shippingText.textContent = `${formatTRY(FREE_SHIPPING_THRESHOLD)} üzeri siparişlerde ücretsiz kargo`;
-      } else if (subtotal >= FREE_SHIPPING_THRESHOLD) {
-        shippingText.textContent = 'harika! ücretsiz kargo kazandın ✓';
-      } else {
-        const remaining = FREE_SHIPPING_THRESHOLD - subtotal;
-        shippingText.textContent = `ücretsiz kargo için ${formatTRY(remaining)} daha ekle`;
-      }
     }
 
     const itemsContainer = document.getElementById('cart-items-container');
@@ -220,7 +191,7 @@
                   <span class="qty-val">${item.qty}</span>
                   <button type="button" class="qty-btn" data-qty-inc="${p.id}" aria-label="Artır">+</button>
                 </div>
-                <span class="t-label-lg tabular-nums">${formatTRY(p.price * item.qty)}</span>
+                <span class="t-body-sm" style="opacity:0.75;">${item.qty} adet</span>
               </div>
             </div>
           </div>
@@ -228,16 +199,8 @@
       })
       .join('');
 
-    const shippingFee = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : 49;
-    const subtotalEl = document.getElementById('cart-subtotal');
-    const shippingFeeEl = document.getElementById('cart-shipping-fee');
-    const totalEl = document.getElementById('cart-total');
-
-    if (subtotalEl) subtotalEl.textContent = formatTRY(subtotal);
-    if (shippingFeeEl) {
-      shippingFeeEl.textContent = shippingFee === 0 ? 'ücretsiz' : formatTRY(shippingFee);
-    }
-    if (totalEl) totalEl.textContent = formatTRY(subtotal + shippingFee);
+    const totalQtyEl = document.getElementById('cart-total-qty');
+    if (totalQtyEl) totalQtyEl.textContent = `${count} adet`;
   }
 
   /* ========================================================================
@@ -317,7 +280,6 @@
     setText('modal-badge', p.badge);
     setText('modal-subtitle', `${p.subtitle} • ${p.size}`);
     setText('modal-title', p.name);
-    setText('modal-price', formatTRY(p.price));
     setText('modal-desc', p.description);
     setText('modal-usage', p.howToUse);
 
@@ -491,7 +453,7 @@
   document.getElementById('cart-clear-btn')?.addEventListener('click', clearCart);
 
   document.getElementById('cart-checkout-btn')?.addEventListener('click', () => {
-    showToast('ödeme adımı yakında aktif olacak — sepetin kaydedildi!', false);
+    showToast('sepetin onaylandı! teşekkürler :)', false);
   });
 
   document.getElementById('toast-action-btn')?.addEventListener('click', () => {

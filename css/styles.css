@@ -1680,8 +1680,8 @@ video {
     position: sticky;
     top: var(--gutter-md);
     height: calc(100vh - 24px);
-    min-height: 620px;
-    max-height: 880px;
+    height: calc(100dvh - 24px);
+    min-height: 560px;
   }
 
   .sidebar-top {

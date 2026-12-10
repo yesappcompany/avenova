@@ -451,6 +451,7 @@ video {
 .order-m-7 { order: 7; }
 .order-m-8 { order: 8; }
 .order-m-9 { order: 9; }
+.order-m-10 { order: 10; }
 
 .mobile-span-2 {
   grid-column: 1 / -1;
@@ -838,9 +839,9 @@ video {
 }
 
 /* ==========================================================================
-   Department Pop-Bento Team Cards (#ekibimiz)
-   Matches the exact solid color-block + black pill + 1px black divider
-   theme of "cildin sevdiği 4 öz" and "30 saniyede tertemiz".
+   Single Solid-Color Team Card (#ekibimiz — Left Column, No Categories)
+   All 14 members stacked top-to-bottom in one vibrant Pop-Bento card with
+   1px black dividers & black numbered badges, flush-aligned with right cols.
    ========================================================================== */
 .team-avatar {
   display: inline-flex;
@@ -859,57 +860,67 @@ video {
   flex-shrink: 0;
 }
 
-.team-section {
+.team-list-rows {
   display: flex;
   flex-direction: column;
-  gap: var(--gutter-md);
-}
-
-.team-dept-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 8px;
-  align-items: start;
-}
-
-.team-dept-col {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  flex: 1;
 }
 
 .team-member-item {
   display: flex;
   align-items: center;
-  gap: var(--gutter-md);
-  padding: var(--gutter-md) var(--gutter-lg);
+  gap: 10px;
+  padding: 9px var(--gutter-lg);
   border-bottom: 1px solid var(--outline);
+  flex: 1;
 }
 
 .team-member-item:last-child {
   border-bottom: none;
 }
 
+.team-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
 .team-member-text {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 1px;
   min-width: 0;
 }
 
 .team-member-title {
   font-family: var(--font-display);
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 800;
-  line-height: 21px;
+  line-height: 18px;
   letter-spacing: -0.2px;
 }
 
 .team-member-sub {
   font-family: var(--font-body);
-  font-size: 11px;
-  line-height: 15px;
-  opacity: 0.82;
+  font-size: 10.5px;
+  line-height: 14px;
+  opacity: 0.85;
+}
+
+.card-rows-stretch {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 /* ==========================================================================
@@ -1711,35 +1722,46 @@ video {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--gutter-md);
-    align-items: start;
+    align-items: stretch;
   }
 
   .bento-col {
     display: flex;
     flex-direction: column;
     gap: var(--gutter-md);
+    height: 100%;
+  }
+
+  /* Stretch the last card of every column so all 4 columns finish on the exact same bottom line */
+  .bento-col > :last-child {
+    flex: 1;
+  }
+
+  .bento-col > article.bento-card:last-child .product-media {
+    flex: 1;
+    aspect-ratio: auto;
+    min-height: 260px;
+  }
+
+  .bento-col > section.bento-card:last-child .routine-step,
+  .bento-col > section.bento-card:last-child .card-row-item {
+    flex: 1;
   }
 
   .product-media {
-    aspect-ratio: 4 / 4.3;
+    aspect-ratio: 4 / 4.2;
+  }
+
+  .col-compact-media .product-media {
+    aspect-ratio: 4 / 3.4;
   }
 
   .video-card {
-    aspect-ratio: 4 / 4.6;
+    aspect-ratio: 4 / 4.4;
   }
 
   .story-media {
-    aspect-ratio: 16 / 10;
-  }
-
-  /* Department Team Cards aligned 4-column across full PC screen */
-  .team-dept-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--gutter-md);
-  }
-
-  .team-dept-col {
-    gap: var(--gutter-md);
+    aspect-ratio: 16 / 9;
   }
 
   .site-footer {
@@ -1784,15 +1806,6 @@ video {
 @media (min-width: 640px) and (max-width: 1023px) {
   .app-shell {
     max-width: 760px;
-  }
-
-  .team-dept-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--gutter-md);
-  }
-
-  .team-dept-col {
-    gap: var(--gutter-md);
   }
 
   .modal-card {

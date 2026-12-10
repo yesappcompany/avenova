@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avenova — Saf Arınma, Sıfır Ekstra Adım</title>
+  <meta
+    name="description"
+    content="Avenova makyaj temizleme jeli, spreyi ve cep boy mendilleri. Yulaf, centella, yeşil çay ve kestane kabuğu özleriyle tek adımda saf arınma."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800;900&family=Spline+Sans+Mono:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Mobile Top Sticky Yellow Header (< 1024px) -->
+  <header class="mobile-header">
+    <button type="button" class="icon-btn" data-open-menu aria-label="Menüyü aç">
+      <span class="material-symbols-outlined" style="font-size: 24px;" aria-hidden="true">menu</span>
+    </button>
+
+    <a href="#top" class="mobile-header-brand">AVENOVA</a>
+
+    <button type="button" class="icon-btn" data-open-cart aria-label="Sepeti aç">
+      <span class="material-symbols-outlined" style="font-size: 22px;" aria-hidden="true">shopping_bag</span>
+      <span class="cart-badge is-empty" data-cart-badge>0</span>
+    </button>
+  </header>
+
+  <!-- Top Announcement Bar -->
+  <div id="top" class="announcement-bar">
+    <p class="t-body-sm">
+      yeni! avenova makyaj temizleme serisi ile tek adımda saf arınma • 500 ₺ üzeri ücretsiz kargo
+    </p>
+  </div>
+
+  <!-- Mobile Horizontal Scrollable Pills (< 1024px) -->
+  <nav class="mobile-pills" aria-label="Hızlı erişim">
+    <a href="#temizleyici" class="mobile-pill bg-brand-cyan">makeup remover gel</a>
+    <a href="#video-vitrin" class="mobile-pill bg-primary">video</a>
+    <a href="#sprey" class="mobile-pill bg-brand-magenta">sprey 30 mL</a>
+    <a href="#jel-mini" class="mobile-pill bg-brand-coral">jel mini</a>
+    <a href="#mendil" class="mobile-pill bg-brand-pink">cep mendil</a>
+    <a href="#icerikler" class="mobile-pill bg-brand-ice">4 botanik öz</a>
+    <a href="#nasil-kullanilir" class="mobile-pill bg-brand-green">nasıl kullanılır</a>
+  </nav>
+
+  <!-- Main Shell: Left Yellow Vertical Rail (Desktop) + Pop-Bento Grid -->
+  <div class="app-shell">
+
+    <!-- Persistent Left Yellow Sidebar (Desktop >= 1024px) -->
+    <aside class="desktop-sidebar" aria-label="Ana menü şeridi">
+      <div class="sidebar-top">
+        <button type="button" class="icon-btn" data-open-menu aria-label="Menüyü aç">
+          <span class="material-symbols-outlined" style="font-size: 24px;" aria-hidden="true">menu</span>
+        </button>
+
+        <button type="button" class="icon-btn" data-open-cart aria-label="Sepeti aç">
+          <span class="material-symbols-outlined" style="font-size: 24px;" aria-hidden="true">shopping_bag</span>
+          <span class="cart-badge is-empty" data-cart-badge>0</span>
+        </button>
+      </div>
+
+      <div class="sidebar-wordmark-wrap">
+        <a href="#top" class="sidebar-wordmark" aria-label="Avenova ana sayfa">AVENOVA</a>
+      </div>
+
+      <div class="sidebar-bottom">
+        <a href="#hikayemiz" class="icon-btn" aria-label="Hikayemiz">
+          <span class="material-symbols-outlined" style="font-size: 32px;" aria-hidden="true">sentiment_satisfied</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Right Content Area -->
+    <div class="content-area">
+
+      <!-- 3-Column Desktop Pop-Bento Grid / 1-Column Mobile Stack -->
+      <main class="bento-grid">
+
+        <!-- ================= COLUMN 1 ================= -->
+        <div class="bento-col">
+
+          <!-- Desktop Section Navigation Card (Brand Green) -->
+          <nav aria-label="Ürün bölümleri" class="bento-card bg-brand-green desktop-only-card">
+            <a href="#temizleyici" class="nav-card-link">
+              <img src="assets/gel-hero.jpg" alt="" class="nav-card-thumb" />
+              <span class="t-headline-sm lowercase">makeup remover gel</span>
+            </a>
+            <a href="#sprey" class="nav-card-link">
+              <img src="assets/product-spray.jpg" alt="" class="nav-card-thumb" />
+              <span class="t-headline-sm lowercase">remover spray 30 mL</span>
+            </a>
+            <a href="#jel-mini" class="nav-card-link">
+              <img src="assets/product-gel-30ml.jpg" alt="" class="nav-card-thumb" />
+              <span class="t-headline-sm lowercase">gel mini 30 mL</span>
+            </a>
+            <a href="#mendil" class="nav-card-link">
+              <img src="assets/product-wipes.jpg" alt="" class="nav-card-thumb" />
+              <span class="t-headline-sm lowercase">pocket wipes 10'lu</span>
+            </a>
+            <a href="#video-vitrin" class="nav-card-link">
+              <img src="assets/collection-lineup.jpg" alt="" class="nav-card-thumb" />
+              <span class="t-headline-sm lowercase">tanıtım videosu</span>
+            </a>
+          </nav>
+
+          <!-- Product 4: Makeup Remover Wipes (Brand Pink) -->
+          <article id="mendil" class="bento-card bg-brand-pink order-m-5">
+            <div class="product-media" data-quick-view="wipes-10">
+              <img src="assets/product-wipes.jpg" alt="Avenova Makeup Remover Wipes Pocket Size 10'lu" />
+              <span class="badge-pill product-badge">cep boy</span>
+              <span class="product-size-badge">10 mendil</span>
+            </div>
+            <div class="product-body">
+              <div>
+                <div class="product-meta-row">
+                  <div>
+                    <span class="t-label-sm product-subtitle">pocket size • durulanan formül</span>
+                    <h2 class="t-headline-md lowercase product-title" data-quick-view="wipes-10">
+                      makeup remover wipes
+                    </h2>
+                  </div>
+                  <span class="price-tag">149 ₺</span>
+                </div>
+                <p class="t-body-md">
+                  yulaf ve yeşil çay özleriyle ıslatılmış, cildi kurutmayan cep boy makyaj temizleme mendili.
+                </p>
+              </div>
+              <footer class="product-footer">
+                <button type="button" class="btn-primary" data-add-cart="wipes-10">
+                  <span>sepete ekle</span>
+                </button>
+                <button type="button" class="fav-btn" data-fav-id="wipes-10" aria-label="Favorilere ekle">
+                  <span class="material-symbols-outlined" aria-hidden="true">favorite</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Editorial Story Card (Primary Yellow) -->
+          <article id="hikayemiz" class="bento-card bg-primary order-m-8">
+            <div class="story-media">
+              <img src="assets/collection-lineup.jpg" alt="Avenova Makyaj Temizleme Koleksiyonu" />
+            </div>
+            <div class="story-body">
+              <h2 class="t-headline-md lowercase">selam :)</h2>
+              <p class="t-body-md">
+                ben avenova! yulaf, centella, yeşil çay ve kestane kabuğu özleriyle cildini yormadan tek adımda arındıran yeni nesil makyaj temizleme serin.
+              </p>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- ================= COLUMN 2 ================= -->
+        <div class="bento-col">
+
+          <!-- HERO PRODUCT 1: Avenova Makeup Remover Gel 150 mL (Brand Cyan) -->
+          <article id="temizleyici" class="bento-card bg-brand-cyan order-m-1">
+            <div class="product-media" data-quick-view="gel-full">
+              <img src="assets/gel-hero.jpg" alt="Avenova Makeup Remover Gel 150 mL" />
+              <span class="badge-pill product-badge">yeni!</span>
+              <span class="product-size-badge">150 mL</span>
+            </div>
+            <div class="product-body">
+              <div>
+                <div class="product-meta-row">
+                  <div>
+                    <span class="t-label-sm product-subtitle">saf arınma • sıfır ekstra adım</span>
+                    <h1 class="t-headline-md lowercase product-title" data-quick-view="gel-full">
+                      avenova makeup remover gel
+                    </h1>
+                  </div>
+                  <span class="price-tag">449 ₺</span>
+                </div>
+                <p class="t-body-md">
+                  yulaf, centella, yeşil çay ve kestane kabuğu özlü durulanan nazik makyaj temizleme jeli.
+                </p>
+              </div>
+              <footer class="product-footer">
+                <button type="button" class="btn-primary" data-add-cart="gel-full">
+                  <span>sepete ekle</span>
+                </button>
+                <button type="button" class="fav-btn" data-fav-id="gel-full" aria-label="Favorilere ekle">
+                  <span class="material-symbols-outlined" aria-hidden="true">favorite</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Product 3: Makeup Remover Gel Mini 30 mL (Brand Coral) -->
+          <article id="jel-mini" class="bento-card bg-brand-coral order-m-4">
+            <div class="product-media" data-quick-view="gel-30ml">
+              <img src="assets/product-gel-30ml.jpg" alt="Avenova Makeup Remover Gel 30 mL Tüp" />
+              <span class="badge-pill product-badge">mini boy</span>
+              <span class="product-size-badge">30 mL</span>
+            </div>
+            <div class="product-body">
+              <div>
+                <div class="product-meta-row">
+                  <div>
+                    <span class="t-label-sm product-subtitle">çanta boyu • aynı saf formül</span>
+                    <h2 class="t-headline-md lowercase product-title" data-quick-view="gel-30ml">
+                      makeup remover gel mini
+                    </h2>
+                  </div>
+                  <span class="price-tag">249 ₺</span>
+                </div>
+                <p class="t-body-md">
+                  seyahat ve spor çantan için 30 mL tüp formunda durulanan yulaf &amp; centella temizleme jeli.
+                </p>
+              </div>
+              <footer class="product-footer">
+                <button type="button" class="btn-primary" data-add-cart="gel-30ml">
+                  <span>sepete ekle</span>
+                </button>
+                <button type="button" class="fav-btn" data-fav-id="gel-30ml" aria-label="Favorilere ekle">
+                  <span class="material-symbols-outlined" aria-hidden="true">favorite</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Active Botanical Ingredients Card (Brand Green) -->
+          <section id="icerikler" class="bento-card bg-brand-green order-m-6">
+            <div class="card-header-bordered">
+              <span class="t-label-sm" style="display:block; margin-bottom:4px;">aktif içerikler</span>
+              <h2 class="t-headline-md lowercase">cildin sevdiği 4 öz</h2>
+            </div>
+            <div>
+              <div class="card-row-item">
+                <span class="t-headline-sm lowercase">yulaf (oat)</span>
+                <span class="t-body-sm">nem &amp; yatıştırma</span>
+              </div>
+              <div class="card-row-item">
+                <span class="t-headline-sm lowercase">centella</span>
+                <span class="t-body-sm">bariyer dostu</span>
+              </div>
+              <div class="card-row-item">
+                <span class="t-headline-sm lowercase">yeşil çay</span>
+                <span class="t-body-sm">antioksidan ferahlık</span>
+              </div>
+              <div class="card-row-item">
+                <span class="t-headline-sm lowercase">kestane kabuğu</span>
+                <span class="t-body-sm">gözenek bakımı</span>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- ================= COLUMN 3 ================= -->
+        <div class="bento-col">
+
+          <!-- Autoplay Looping Hero Video Showcase Card (Ready Slot) -->
+          <article id="video-vitrin" class="bento-card-dark order-m-2">
+            <div class="video-card">
+              <video
+                id="avenova-hero-video"
+                autoplay
+                loop
+                muted
+                playsinline
+                preload="auto"
+                poster="assets/gel-hero.jpg"
+              >
+                <source src="assets/hero-video.mp4" type="video/mp4" />
+                <source src="assets/hero-video.webm" type="video/webm" />
+              </video>
+
+              <!-- Top Pill Badge & Playback Controls -->
+              <div class="video-top-overlay">
+                <span class="badge-pill">
+                  <span class="material-symbols-outlined" style="font-size: 14px;" aria-hidden="true">play_circle</span>
+                  <span id="video-badge-label">otomatik video</span>
+                </span>
+
+                <div id="video-ctrl-group" class="video-ctrl-group">
+                  <button type="button" id="video-play-btn" class="video-ctrl-btn" aria-label="Videoyu duraklat">
+                    <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">pause</span>
+                  </button>
+                  <button type="button" id="video-mute-btn" class="video-ctrl-btn" aria-label="Sesi aç">
+                    <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">volume_off</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 2: Makeup Remover Spray 30 mL (Brand Magenta) -->
+          <article id="sprey" class="bento-card bg-brand-magenta order-m-3">
+            <div class="product-media" data-quick-view="spray-30ml">
+              <img src="assets/product-spray.jpg" alt="Avenova Makeup Remover Spray 30 mL" />
+              <span class="badge-pill product-badge">seyahat boy</span>
+              <span class="product-size-badge">30 mL</span>
+            </div>
+            <div class="product-body">
+              <div>
+                <div class="product-meta-row">
+                  <div>
+                    <span class="t-label-sm product-subtitle">pratik sprey • durulanan formül</span>
+                    <h2 class="t-headline-md lowercase product-title" data-quick-view="spray-30ml">
+                      makeup remover spray
+                    </h2>
+                  </div>
+                  <span class="price-tag">279 ₺</span>
+                </div>
+                <p class="t-body-md">
+                  hafif sprey formuyla göz ve ten makyajını saniyeler içinde çözen botanik temizleyici.
+                </p>
+              </div>
+              <footer class="product-footer">
+                <button type="button" class="btn-primary" data-add-cart="spray-30ml">
+                  <span>sepete ekle</span>
+                </button>
+                <button type="button" class="fav-btn" data-fav-id="spray-30ml" aria-label="Favorilere ekle">
+                  <span class="material-symbols-outlined" aria-hidden="true">favorite</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- 3-Step Routine Card (Brand Ice) -->
+          <section id="nasil-kullanilir" class="bento-card bg-brand-ice order-m-7">
+            <div class="card-header-bordered">
+              <span class="badge-pill" style="margin-bottom:8px;">nasıl kullanılır?</span>
+              <h2 class="t-headline-md lowercase">30 saniyede tertemiz</h2>
+            </div>
+            <div>
+              <div class="routine-step">
+                <span class="step-num">1</span>
+                <span class="t-body-md">nemli veya kuru cildine 1-2 pompa jel ya da sprey al.</span>
+              </div>
+              <div class="routine-step">
+                <span class="step-num">2</span>
+                <span class="t-body-md">makyajı nazikçe masaj yaparak çöz.</span>
+              </div>
+              <div class="routine-step">
+                <span class="step-num">3</span>
+                <span class="t-body-md">ılık suyla durula, kuruluk olmadan arın.</span>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+      </main>
+
+      <!-- Minimal Visual Footer -->
+      <footer class="site-footer">
+        <div class="footer-grid">
+          <!-- Newsletter -->
+          <div class="footer-col">
+            <div>
+              <h2 class="t-headline-lg lowercase">yıldız gibi parla</h2>
+              <p class="t-body-sm text-muted" style="margin-top:4px;">
+                avenova dünyasından haberler ve yeni ürünler için katıl
+              </p>
+            </div>
+            <form id="newsletter-form" class="newsletter-form">
+              <input
+                type="email"
+                required
+                placeholder="e-posta adresin"
+                class="newsletter-input"
+                aria-label="E-posta adresin"
+              />
+              <button type="submit" class="btn-primary btn-full">
+                <span>kayıt ol</span>
+              </button>
+            </form>
+          </div>
+
+          <div class="footer-links-wrap">
+            <!-- Discover Links -->
+            <div class="footer-col">
+              <h3 class="t-headline-sm lowercase">keşfet</h3>
+              <ul class="footer-list t-body-sm">
+                <li><a href="#temizleyici">makeup remover gel</a></li>
+                <li><a href="#sprey">makeup remover spray</a></li>
+                <li><a href="#jel-mini">gel mini 30 mL</a></li>
+                <li><a href="#mendil">pocket wipes</a></li>
+                <li><a href="#icerikler">aktif içerikler</a></li>
+              </ul>
+            </div>
+
+            <!-- Social -->
+            <div class="footer-col">
+              <h3 class="t-headline-sm lowercase">sosyal medya</h3>
+              <ul class="footer-list t-body-sm">
+                <li><a href="#video-vitrin">@avenova.official</a></li>
+                <li><a href="#video-vitrin">instagram</a></li>
+                <li><a href="#hikayemiz">hikayemiz</a></li>
+                <li><a href="#nasil-kullanilir">nasıl kullanılır</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-wordmark-wrap">
+          <p class="footer-wordmark">AVENOVA</p>
+          <p class="t-body-sm text-muted">© 2026 avenova. tüm hakları saklıdır.</p>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- Shared Overlay Backdrop -->
+  <div id="overlay-backdrop" class="overlay-backdrop" aria-hidden="true"></div>
+
+  <!-- Left Navigation Menu Drawer -->
+  <aside id="menu-drawer" class="menu-drawer" aria-label="Site navigasyonu">
+    <div class="drawer-header">
+      <span class="t-headline-md uppercase">AVENOVA</span>
+      <button type="button" class="icon-btn" data-close-overlay aria-label="Menüyü kapat">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <nav class="menu-links">
+      <a href="#temizleyici" class="menu-link">
+        <span>makeup remover gel</span>
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+      </a>
+      <a href="#sprey" class="menu-link">
+        <span>remover spray</span>
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+      </a>
+      <a href="#jel-mini" class="menu-link">
+        <span>gel mini 30 mL</span>
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+      </a>
+      <a href="#mendil" class="menu-link">
+        <span>pocket wipes</span>
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+      </a>
+      <a href="#video-vitrin" class="menu-link">
+        <span>tanıtım videosu</span>
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+      </a>
+      <a href="#icerikler" class="menu-link">
+        <span>4 botanik öz</span>
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+      </a>
+    </nav>
+    <div class="menu-footer">
+      <button type="button" class="btn-dark btn-full" data-open-cart>
+        <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">shopping_bag</span>
+        <span>sepetimi aç</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Right Slide-Over Shopping Cart Drawer -->
+  <aside id="cart-drawer" class="cart-drawer" aria-label="Alışveriş sepeti">
+    <div class="drawer-header">
+      <h2 id="cart-drawer-count" class="t-headline-md lowercase">sepetim (0)</h2>
+      <button type="button" class="icon-btn" data-close-overlay aria-label="Sepeti kapat">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <div class="shipping-banner">
+      <p id="shipping-text" class="t-body-sm">500 ₺ üzeri siparişlerde ücretsiz kargo</p>
+      <div class="shipping-bar-track">
+        <div id="shipping-fill" class="shipping-bar-fill"></div>
+      </div>
+    </div>
+
+    <div id="cart-items-container" class="cart-items"></div>
+
+    <div id="cart-footer" class="cart-footer" style="display: none;">
+      <div class="cart-summary-rows">
+        <div class="cart-summary-row t-body-md text-muted">
+          <span>ara toplam</span>
+          <span id="cart-subtotal" class="tabular-nums">0 ₺</span>
+        </div>
+        <div class="cart-summary-row t-body-md text-muted">
+          <span>kargo</span>
+          <span id="cart-shipping-fee" class="tabular-nums">ücretsiz</span>
+        </div>
+        <div class="cart-summary-row cart-total-row t-headline-sm lowercase">
+          <span>toplam</span>
+          <span id="cart-total" class="tabular-nums">0 ₺</span>
+        </div>
+      </div>
+      <div class="cart-footer-actions">
+        <button type="button" id="cart-checkout-btn" class="btn-yellow">
+          <span>sipariş adımı yakında</span>
+        </button>
+        <button type="button" id="cart-clear-btn" class="btn-ghost-danger">
+          sepeti temizle
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Product Quick-View Modal -->
+  <div id="product-modal" class="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="modal-card" class="modal-card bg-brand-cyan">
+      <div class="modal-media">
+        <img id="modal-img" src="assets/gel-hero.jpg" alt="" />
+        <span id="modal-badge" class="badge-pill product-badge">yeni!</span>
+        <button type="button" class="modal-close" data-close-overlay aria-label="Pencereyi kapat">
+          <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="product-meta-row">
+          <div>
+            <span id="modal-subtitle" class="t-label-sm product-subtitle"></span>
+            <h2 id="modal-title" class="t-headline-md lowercase"></h2>
+          </div>
+          <span id="modal-price" class="price-tag"></span>
+        </div>
+        <p id="modal-desc" class="t-body-md"></p>
+        <div>
+          <span class="t-label-sm" style="display:block; margin-bottom:6px;">aktif içerikler</span>
+          <div id="modal-ingredients" class="ingredient-chips"></div>
+        </div>
+        <div>
+          <span class="t-label-sm" style="display:block; margin-bottom:4px;">nasıl kullanılır?</span>
+          <p id="modal-usage" class="t-body-sm"></p>
+        </div>
+        <button type="button" id="modal-add-btn" class="btn-primary btn-full" style="margin-top:auto;">
+          <span>sepete ekle</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span id="toast-message" class="t-label-lg"></span>
+    <button type="button" id="toast-action-btn" class="toast-action">sepeti aç</button>
+  </div>
+
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

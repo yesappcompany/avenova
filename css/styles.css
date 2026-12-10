@@ -838,68 +838,10 @@ video {
 }
 
 /* ==========================================================================
-   Team Pop-Bento Section (#ekibimiz)
+   Single Pop-Bento Team Card (#ekibimiz)
+   Matches upper dark/bento aesthetic: all 14 members in one sleek card
+   with vibrant Avenova palette colored names and crisp hairline dividers.
    ========================================================================== */
-.team-section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--gutter-md);
-}
-
-.team-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--gutter-md);
-}
-
-.team-intro-card {
-  background-color: var(--surface-container-dark);
-  color: var(--on-surface-container-dark);
-  border: 1px solid var(--outline-subtle);
-  border-radius: var(--radius-lg);
-  padding: var(--gutter-lg);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: var(--gutter-md);
-  min-height: 164px;
-}
-
-.team-intro-badge {
-  align-self: flex-start;
-  background-color: var(--primary);
-  color: var(--on-primary);
-  border: 1px solid var(--outline);
-  border-radius: var(--radius-full);
-  padding: 4px var(--gutter-md);
-  font-family: var(--font-body);
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 14px;
-}
-
-.team-card {
-  border-radius: var(--radius-lg);
-  padding: var(--gutter-lg);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: var(--gutter-md);
-  min-height: 164px;
-  transition: transform var(--duration-state) var(--ease-state);
-}
-
-.team-card:hover {
-  transform: translateY(-2px);
-}
-
-.team-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--gutter-sm);
-}
-
 .team-avatar {
   display: inline-flex;
   align-items: center;
@@ -917,38 +859,104 @@ video {
   flex-shrink: 0;
 }
 
-.team-role-icon {
-  font-size: 20px;
-  opacity: 0.85;
+.team-directory-card {
+  background-color: var(--surface-container-dark);
+  color: var(--on-surface-container-dark);
+  border: 1px solid var(--outline-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
 }
 
-.team-card-name {
-  font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 800;
-  line-height: 24px;
-  letter-spacing: -0.25px;
-}
-
-.team-roles {
+.team-directory-header {
+  padding: var(--gutter-lg);
+  border-bottom: 1px solid var(--outline-subtle);
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--gutter-md);
 }
 
-.team-role-pill {
+.team-header-badge {
   display: inline-flex;
   align-items: center;
-  background-color: var(--surface-container);
-  color: var(--on-surface-container);
+  background-color: var(--primary);
+  color: var(--on-primary);
   border: 1px solid var(--outline);
-  border-radius: var(--radius-sm);
-  padding: 4px 8px;
+  border-radius: var(--radius-full);
+  padding: 4px var(--gutter-md);
   font-family: var(--font-body);
   font-size: 11px;
   font-weight: 700;
   line-height: 14px;
+  margin-bottom: 8px;
 }
+
+.team-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+}
+
+.team-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  color: var(--on-surface-muted);
+}
+
+.team-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.team-directory-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  padding: 6px var(--gutter-lg) var(--gutter-md);
+}
+
+.team-member-row {
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--outline-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: background-color var(--duration-state) var(--ease-state);
+}
+
+.team-member-row:last-child {
+  border-bottom: none;
+}
+
+.team-member-name {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 25px;
+  letter-spacing: -0.25px;
+}
+
+.team-member-role {
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--on-surface-muted);
+}
+
+/* Harmonious Avenova Palette Text Colors on Dark Surface */
+.name-yellow  { color: var(--primary); }
+.name-coral   { color: #FF5A52; }
+.name-cyan    { color: var(--brand-cyan); }
+.name-pink    { color: var(--brand-pink); }
+.name-green   { color: #36D63E; }
+.name-magenta { color: #FF4CE0; }
+.name-ice     { color: var(--brand-ice); }
 
 /* ==========================================================================
    Footer
@@ -1623,49 +1631,32 @@ video {
     padding: 14px;
   }
 
-  /* Team 2-Column Pop-Bento Mosaic on Mobile */
-  .team-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+  /* Single Team Directory Card on Mobile */
+  .team-directory-header {
+    padding: 14px;
   }
 
-  .team-intro-card {
-    grid-column: 1 / -1;
-    padding: 16px;
-    min-height: auto;
+  .team-directory-header .t-headline-lg {
+    font-size: 22px;
+    line-height: 26px;
   }
 
-  .team-intro-card .t-headline-lg {
-    font-size: 24px;
-    line-height: 28px;
+  .team-directory-grid {
+    padding: 4px 14px 12px;
   }
 
-  .team-card {
-    padding: 12px;
-    gap: 10px;
-    min-height: 142px;
+  .team-member-row {
+    padding: 11px 2px;
   }
 
-  .team-avatar {
-    width: 30px;
-    height: 30px;
+  .team-member-name {
+    font-size: 17px;
+    line-height: 21px;
+  }
+
+  .team-member-role {
     font-size: 11px;
-  }
-
-  .team-role-icon {
-    font-size: 18px;
-  }
-
-  .team-card-name {
-    font-size: 15px;
-    line-height: 18px;
-    word-break: break-word;
-  }
-
-  .team-role-pill {
-    font-size: 9.5px;
-    line-height: 13px;
-    padding: 3px 6px;
+    line-height: 15px;
   }
 }
 
@@ -1786,8 +1777,18 @@ video {
     gap: var(--gutter-md);
   }
 
-  .team-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .team-directory-header {
+    padding: 24px 28px;
+  }
+
+  .team-directory-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+    padding: 8px 28px 20px;
+  }
+
+  .team-member-row:nth-last-child(-n+2) {
+    border-bottom: none;
   }
 
   .desktop-only-card {
@@ -1842,8 +1843,13 @@ video {
     max-width: 760px;
   }
 
-  .team-grid {
+  .team-directory-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+
+  .team-member-row:nth-last-child(-n+2) {
+    border-bottom: none;
   }
 
   .modal-card {
